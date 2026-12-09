@@ -7,5 +7,14 @@ resource "azurerm_automation_runtime_environment_package" "automation_runtime_en
   content_version                   = each.value.content_version
   hash_algorithm                    = each.value.hash_algorithm
   hash_value                        = each.value.hash_value
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
